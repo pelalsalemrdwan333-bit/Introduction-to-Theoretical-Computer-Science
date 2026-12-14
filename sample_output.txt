@@ -1,31 +1,18 @@
-Prefix: 'aba'   Alphabet: ['a', 'b']
+DFA Transition Table
+--------------------------------
+State       a           b
+--------------------------------
+-> q0       q1          q_dead
+   q1       q_dead      q2
+   q2       q3          q_dead
+*  q3       q3          q3
+   q_dead   q_dead      q_dead
+--------------------------------
 
-Acceptance  State  a   b 
--------------------------
-Λ           →q0    q1  qϕ
-a           q1     qϕ  q2
-ab          q2     q3  qϕ
-aba         *q3    q3  q3
-dead        qϕ     qϕ  qϕ
+Testing Input Strings:
 
-'ababb': path = q0 -> q1 -> q2 -> q3 -> q3 -> q3  =>  ACCEPTED
+Input: ababb
+Result: Accepted
 
-'aabba': path = q0 -> q1 -> qϕ -> qϕ -> qϕ -> qϕ  =>  REJECTED
-
-'ab': path = q0 -> q1 -> q2  =>  REJECTED
-
-Graph saved to examples/aba_graph.png
-
-==================
-Prefix: 'ab'   Alphabet: ['a', 'b', 'c']
-
-Acceptance  State  a   b   c 
------------------------------
-Λ           →q0    q1  qϕ  qϕ
-a           q1     qϕ  q2  qϕ
-ab          *q2    q2  q2  q2
-dead        qϕ     qϕ  qϕ  qϕ
-
-'abcc': path = q0 -> q1 -> q2 -> q2 -> q2  =>  ACCEPTED
-
-'acb': path = q0 -> q1 -> qϕ -> qϕ  =>  REJECTED
+Input: aabba
+Result: Rejected
