@@ -1,87 +1,67 @@
-# Introduction-to-Theoretical-Computer-Science
-# DFA Construction for Regular Languages with Prefix Strings
+# Prefix-Based Deterministic Finite Automaton (DFA)
 
-## Project Overview
+## 1. Project Overview
 
-This project focuses on the construction and implementation of a **Deterministic Finite Automaton (DFA)** for recognizing regular languages with a specified prefix.
+This project implements a **Deterministic Finite Automaton (DFA)** that accepts strings starting with a specific prefix.
 
-The main idea is to design a finite automaton that checks whether an input string starts with a required prefix. If the string begins with the specified prefix, it is accepted; otherwise, it is rejected.
+The implementation is based on the idea of constructing a DFA using a given alphabet and prefix.
 
-The project is based on the research paper:
+## 2. Project Idea
 
-**"Algorithm Design for Deterministic Finite Automata for a Given Regular Language with Prefix Strings"**
+The main idea is to check whether an input string starts with a predefined prefix.
 
-The proposed concept is studied and implemented using Python as part of the CS311 – Introduction to Theoretical Computer Science course.
+For example:
 
-## Research Paper
+- Alphabet: `{a, b}`
+- Prefix: `aba`
 
-- **Title:** Algorithm Design for Deterministic Finite Automata for a Given Regular Language with Prefix Strings
-- **Authors:** Rashandeep Singh and Gulshan Goyal
-- **Journal:** Journal of Scientific Research
-- **Volume:** 66
-- **Issue:** 2
-- **Year:** 2022
-- **Pages:** 16–21
-- **DOI:** https://doi.org/10.37398/JSR.2022.660203
+The DFA accepts any string that starts with `aba`, such as:
 
-## Project Objectives
+- `aba`
+- `abab`
+- `ababb`
+- `abaab`
 
-- Understand the theoretical concepts of Deterministic Finite Automata.
-- Study the methodology presented in the selected research paper.
-- Implement the DFA construction and string recognition logic using Python.
-- Test the implementation with different prefixes and input strings.
-- Demonstrate how DFA accepts or rejects strings based on their prefixes.
+It rejects strings that do not start with the required prefix, such as:
 
-## Theoretical Background
+- `a`
+- `abb`
+- `aabba`
+- `baba`
 
-A **Deterministic Finite Automaton (DFA)** is a mathematical model used to recognize regular languages.
+## 3. DFA Structure
 
-A DFA is formally represented as:
+The automaton consists of:
 
-`M = (Q, Σ, δ, q0, F)`
+- **Initial State (q0):** The starting state.
+- **Intermediate States (q1, q2):** Represent the matched prefix characters.
+- **Final State (q3):** Reached when the complete prefix is matched.
+- **Dead State (q_dead):** Reached when a mismatch occurs before completing the prefix.
 
-Where:
+Once the DFA reaches the final state, it accepts all remaining input symbols.
 
-- **Q:** A finite set of states.
-- **Σ:** The input alphabet.
-- **δ:** The transition function.
-- **q0:** The initial state.
-- **F:** The set of accepting states.
+## 4. Transition Table
 
-A prefix is a sequence of symbols that must appear at the beginning of an input string.
+| State | a | b |
+|---|---|---|
+| → q0 | q1 | q_dead |
+| q1 | q_dead | q2 |
+| q2 | q3 | q_dead |
+| * q3 | q3 | q3 |
+| q_dead | q_dead | q_dead |
 
-For example, if the required prefix is `ab`:
+## 5. How to Run
 
-- `ab` → Accepted
-- `aba` → Accepted
-- `abba` → Accepted
-- `aabb` → Rejected
-- `baab` → Rejected
+1. Make sure Python is installed.
+2. Save the code in a file named `prefix_dfa.py`.
+3. Open the terminal in the project directory.
+4. Run:
 
-## Methodology
+```bash
+python prefix_dfa.py
+```
 
-The project follows the general DFA recognition process:
-
-1. Define the input alphabet.
-2. Specify the required prefix.
-3. Construct the DFA states according to the prefix.
-4. Define the transition function for each state and input symbol.
-5. Read the input string one symbol at a time.
-6. Determine whether the final state is accepting or rejecting.
-
-## Technologies Used
-
-- **Programming Language:** Python 3
-- **Version Control:** Git
-- **Repository Hosting:** GitHub
-
-The implementation is designed to use Python's standard library, without requiring external packages.
-
-## Testing
-
-The implementation will be tested using different input strings and prefixes.
-
-Example test cases for the prefix `aba`:
+## 6. Test Cases
 
 | Input String | Expected Result |
 |---|---|
@@ -89,53 +69,33 @@ Example test cases for the prefix `aba`:
 | `abab` | Accepted |
 | `ababb` | Accepted |
 | `aabba` | Rejected |
-| `aab` | Rejected |
-| `baa` | Rejected |
+| `abb` | Rejected |
+| `baba` | Rejected |
 
-## Project Structure
+## 7. Expected Output
 
 ```text
-DFA-Prefix-Strings/
-│
-├── main.py
-├── README.md
-├── paper.pdf
-└── tests/
-    └── test_cases.md
+Input: ababb
+Result: Accepted
+
+Input: aabba
+Result: Rejected
 ```
 
-## How to Run
+## 8. Key Features
 
-1. Clone the repository:
+- Builds a DFA based on a given prefix and alphabet.
+- Generates the transition table.
+- Simulates input strings.
+- Uses a dead state to handle invalid prefix sequences.
+- Accepts any string that starts with the required prefix.
 
-```bash
-git clone YOUR_REPOSITORY_URL
-```
+## 9. Technologies Used
 
-2. Navigate to the project directory:
+- Python 3
+- Deterministic Finite Automata (DFA)
+- Automata Theory
 
-`
+## 10. Conclusion
 
-## Expected Output
-
-The program will receive a required prefix and an input string, process the string using DFA transitions, and display whether the input is accepted or rejected.
-
- Accepted
-
-
-## Learning Outcomes
-
-Through this project, I aim to gain practical experience in:
-
-- Understanding Finite Automata and Regular Languages.
-- Applying DFA concepts to a practical problem.
-- Designing and implementing algorithms using Python.
-- Testing algorithms with different input cases.
-- Using Git and GitHub to manage and document a software project.
-
-
-## References
-
-Singh, R., & Goyal, G. (2022). *Algorithm Design for Deterministic Finite Automata for a Given Regular Language with Prefix Strings*. Journal of Scientific Research, 66(2), 16–21.
-
-https://doi.org/10.37398/JSR.2022.660203
+This project demonstrates how a Deterministic Finite Automaton can be constructed to recognize strings that begin with a specific prefix. It provides a practical implementation of the prefix-based DFA algorithm.
